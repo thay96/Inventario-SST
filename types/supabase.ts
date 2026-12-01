@@ -50,6 +50,10 @@ export interface Database {
           nombre: string;
           descripcion: string | null;
           marca: string | null;
+          serial: string | null;
+          lote: string | null;
+          numero_interno: string | null;
+          fecha_fabricacion: string | null;
           ubicacion: string | null;
           unidad_medida: string | null;
           tipo_control: TipoControl;
@@ -65,6 +69,10 @@ export interface Database {
           nombre: string;
           descripcion?: string | null;
           marca?: string | null;
+          serial?: string | null;
+          lote?: string | null;
+          numero_interno?: string | null;
+          fecha_fabricacion?: string | null;
           ubicacion?: string | null;
           unidad_medida?: string | null;
           tipo_control: TipoControl;
@@ -80,6 +88,10 @@ export interface Database {
           nombre?: string;
           descripcion?: string | null;
           marca?: string | null;
+          serial?: string | null;
+          lote?: string | null;
+          numero_interno?: string | null;
+          fecha_fabricacion?: string | null;
           ubicacion?: string | null;
           unidad_medida?: string | null;
           tipo_control?: TipoControl;

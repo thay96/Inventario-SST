@@ -21,6 +21,12 @@ export default function FormularioProductoAltura({ codigoSugerido }: FormularioP
   const [cantidad, setCantidad] = useState('0')
   const [fechaInspeccion, setFechaInspeccion] = useState(hoyISO())
 
+  const [serial, setSerial] = useState('')
+  const [lote, setLote] = useState('')
+  const [numeroInterno, setNumeroInterno] = useState('')
+  const [marca, setMarca] = useState('')
+  const [fechaFabricacion, setFechaFabricacion] = useState('')
+
   const [cargando, setCargando] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -55,7 +61,11 @@ export default function FormularioProductoAltura({ codigoSugerido }: FormularioP
       .insert({
         codigo: codigoSugerido,
         nombre: nombre.trim(),
-        marca: null,
+        marca: marca.trim() || null,
+        serial: serial.trim() || null,
+        lote: lote.trim() || null,
+        numero_interno: numeroInterno.trim() || null,
+        fecha_fabricacion: fechaFabricacion || null,
         descripcion: null,
         ubicacion: ubicacion.trim(),
         tipo_control: 'serializado',
@@ -120,6 +130,66 @@ export default function FormularioProductoAltura({ codigoSugerido }: FormularioP
           required
         />
       </div>
+
+      <fieldset className="border border-borde rounded p-4 space-y-3">
+        <legend className="text-xs font-semibold text-texto-secundario uppercase tracking-wide px-2">
+          Datos del fabricante
+        </legend>
+
+        <div>
+          <label className="block text-sm font-medium text-texto mb-1">Serial</label>
+          <input
+            type="text"
+            value={serial}
+            onChange={(e) => setSerial(e.target.value)}
+            className="w-full border border-borde rounded px-3 py-2 text-sm"
+            placeholder="Ej: SN-2024-00123"
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-texto mb-1">Lote</label>
+          <input
+            type="text"
+            value={lote}
+            onChange={(e) => setLote(e.target.value)}
+            className="w-full border border-borde rounded px-3 py-2 text-sm"
+            placeholder="Ej: L-2024-05"
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-texto mb-1">Número interno</label>
+          <input
+            type="text"
+            value={numeroInterno}
+            onChange={(e) => setNumeroInterno(e.target.value)}
+            className="w-full border border-borde rounded px-3 py-2 text-sm"
+            placeholder="Ej: OC-1234"
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-texto mb-1">Marca</label>
+          <input
+            type="text"
+            value={marca}
+            onChange={(e) => setMarca(e.target.value)}
+            className="w-full border border-borde rounded px-3 py-2 text-sm"
+            placeholder="Ej: 3M, Honeywell"
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-texto mb-1">Fecha de fabricación</label>
+          <input
+            type="date"
+            value={fechaFabricacion}
+            onChange={(e) => setFechaFabricacion(e.target.value)}
+            className="w-full border border-borde rounded px-3 py-2 text-sm"
+          />
+        </div>
+      </fieldset>
 
       <div>
         <label className="block text-sm font-medium text-texto mb-1">
