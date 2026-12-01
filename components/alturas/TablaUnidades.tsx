@@ -81,21 +81,19 @@ export default function TablaUnidades({
     useState<UnidadConAsignacion | null>(null);
   const [editandoInspeccion, setEditandoInspeccion] =
     useState<UnidadConAsignacion | null>(null);
-
   const [nuevaFecha, setNuevaFecha] = useState("");
-  const [guardandoFecha, setGuardandoFecha] = useState(false);
-  const [errorFecha, setErrorFecha] = useState<string | null>(null);
+  const [nuevaUbicacion, setNuevaUbicacion] = useState("");
+  const [guardandoFecha, setGuardandoFecha] = useState(false)
+  const [errorFecha, setErrorFecha] = useState<string | null>(null)
 
-  const [unidadPorBorrar, setUnidadPorBorrar] =
-    useState<UnidadConAsignacion | null>(null);
-  const [borrandoUnidad, setBorrandoUnidad] = useState(false);
-  const [infoBloqueoUnidad, setInfoBloqueoUnidad] = useState<string | null>(
-    null,
-  );
+  const [unidadPorBorrar, setUnidadPorBorrar] = useState<UnidadConAsignacion | null>(null)
+  const [borrandoUnidad, setBorrandoUnidad] = useState(false)
+  const [infoBloqueoUnidad, setInfoBloqueoUnidad] = useState<string | null>(null)
 
   function abrirEdicionInspeccion(u: UnidadConAsignacion) {
     setEditandoInspeccion(u);
     setNuevaFecha(u.fecha_ultima_inspeccion ?? "");
+    setNuevaUbicacion(u.ubicacion ?? "");
     setErrorFecha(null);
   }
 
@@ -110,9 +108,11 @@ export default function TablaUnidades({
     const supabase = crearClienteNavegador();
     const { error } = await supabase
       .from("unidades")
-      .update({ fecha_ultima_inspeccion: nuevaFecha })
+      .update({
+        fecha_ultima_inspeccion: nuevaFecha,
+        ubicacion: nuevaUbicacion.trim() || null,
+      })
       .eq("id", editandoInspeccion.id);
-
     setGuardandoFecha(false);
     if (error) {
       setErrorFecha(error.message);
@@ -367,12 +367,19 @@ export default function TablaUnidades({
         onCerrar={() => !guardandoFecha && setEditandoInspeccion(null)}
         titulo={
           editandoInspeccion
-            ? `Inspección anual — Unidad #${editandoInspeccion.codigo_interno}`
+            ? `Editar unidad #${editandoInspeccion.codigo_interno}`
             : ""
         }
       >
         {editandoInspeccion && (
           <div className="flex flex-col gap-4">
+            <Input
+              id="edit_ubicacion_unidad"
+              label="Ubicación física"
+              value={nuevaUbicacion}
+              onChange={(e) => setNuevaUbicacion(e.target.value)}
+              placeholder="Ej: BODEGA PRINCIPAL, OFICINA SST"
+            />
             <Input
               id="fecha_inspeccion_individual"
               label="Fecha de inspección anual"
